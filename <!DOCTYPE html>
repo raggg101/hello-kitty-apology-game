@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HELLO KITTY LOVE LOVE LOVE MUAH</title>
+
+    <style>
+        body {
+            background-color: pink;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        h1 {
+            color: hotpink;
+        }
+
+        #game {
+            width: 700px;
+            height: 450px;
+            background-color: #ffd6e7;
+            border: 5px solid hotpink;
+            margin: auto;
+            position: relative;
+        }
+
+        #kitty {
+            position: absolute;
+            font-size: 50px;
+            left: 320px;
+            top: 200px;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 35px;
+        }
+
+        #heart1 {
+            left: 100px;
+            top: 100px;
+        }
+
+        #heart2 {
+            left: 500px;
+            top: 100px;
+        }
+
+        #heart3 {
+            left: 200px;
+            top: 300px;
+        }
+
+        #heart4 {
+            left: 550px;
+            top: 300px;
+        }
+
+        #message {
+            display: none;
+            background-color: white;
+            border: 4px solid hotpink;
+            padding: 20px;
+            margin: 30px auto;
+            width: 500px;
+        }
+
+        button {
+            background-color: hotpink;
+            color: white;
+            border: none;
+            padding: 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎀 Hello Kitty's Love Game 🎀</h1>
+
+    <p>Use the arrow keys to move Hello Kitty!</p>
+    <p>Collect all the hearts ❤️</p>
+
+    <div id="game">
+
+        <div id="kitty">🎀🐱</div>
+
+        <div class="heart" id="heart1">❤️</div>
+        <div class="heart" id="heart2">💗</div>
+        <div class="heart" id="heart3">💕</div>
+        <div class="heart" id="heart4">💖</div>
+
+    </div>
+
+    <div id="message">
+        <h2>🎀 You Did It! 🎀</h2>
+
+        <h2>I LOVE YOU KYLEE ❤️</h2>
+
+        <p>
+            IM SORRY FOR HURTING U A BUTT TON KYLEE I HOPE U CAN FORGIVE ME 💗
+        </p>
+
+        <button onclick="location.reload()">Play Again</button>
+    </div>
+
+
+    <script>
+
+        var kitty = document.getElementById("kitty");
+
+        var x = 320;
+        var y = 200;
+
+        var hearts = 0;
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key == "ArrowUp") {
+                y = y - 10;
+            }
+
+            if (event.key == "ArrowDown") {
+                y = y + 10;
+            }
+
+            if (event.key == "ArrowLeft") {
+                x = x - 10;
+            }
+
+            if (event.key == "ArrowRight") {
+                x = x + 10;
+            }
+
+            kitty.style.left = x + "px";
+            kitty.style.top = y + "px";
+
+            checkHearts();
+
+        });
+
+
+        function checkHearts() {
+
+            var kittyBox = kitty.getBoundingClientRect();
+
+            var heart1 = document.getElementById("heart1");
+            var heart2 = document.getElementById("heart2");
+            var heart3 = document.getElementById("heart3");
+            var heart4 = document.getElementById("heart4");
+
+            if (heart1.style.display != "none") {
+                if (touching(kittyBox, heart1.getBoundingClientRect())) {
+                    heart1.style.display = "none";
+                    hearts = hearts + 1;
+                }
+            }
+
+            if (heart2.style.display != "none") {
+                if (touching(kittyBox, heart2.getBoundingClientRect())) {
+                    heart2.style.display = "none";
+                    hearts = hearts + 1;
+                }
+            }
+
+            if (heart3.style.display != "none") {
+                if (touching(kittyBox, heart3.getBoundingClientRect())) {
+                    heart3.style.display = "none";
+                    hearts = hearts + 1;
+                }
+            }
+
+            if (heart4.style.display != "none") {
+                if (touching(kittyBox, heart4.getBoundingClientRect())) {
+                    heart4.style.display = "none";
+                    hearts = hearts + 1;
+                }
+            }
+
+            if (hearts == 4) {
+                document.getElementById("message").style.display = "block";
+            }
+        }
+
+
+        function touching(a, b) {
+
+            return (
+                a.left < b.right &&
+                a.right > b.left &&
+                a.top < b.bottom &&
+                a.bottom > b.top
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>
+```
